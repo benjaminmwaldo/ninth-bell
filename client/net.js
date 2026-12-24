@@ -20,10 +20,10 @@ export async function host(name, { online, saved, onMsg, onErr }) {
     peer.on('connection', c => c.on('open', () => {
       if (game.s.players.length >= 4) { c.send(JSON.stringify({ t: 'full' })); setTimeout(() => c.close(), 400); return; }
       const id = next++; guests.set(id, { c, at: Date.now() }); c.send(JSON.stringify({ t: 'you', id, code })); game.join(id, cleanName(c.metadata?.name));
-      c.on('data', d => { const g = guests.get(id); if (!g || typeof d !== 'string' || d.length > 4000) return; g.at = Date.now(); let m; try { m = JSON.parse(d); } catch { return; } if (m?.t !== 'hb') game.handle(id, m); });
+      c.on('data', d => { const g = guests.get(id); if (!g || typeof d !== 'string' || d.length > 4000) return; g.at = Date.now(); let m; try { m = JSON.parse(d); } catch { return; } if (m?.t === 'bye') drop(id); else if (m?.t !== 'hb') game.handle(id, m); });
       c.on('close', () => drop(id)); c.on('error', () => drop(id));
     }));
-    setInterval(() => { for (const [id, g] of guests) if (Date.now() - g.at > 40000) drop(id); }, 5000);
+    setInterval(() => { for (const [id, g] of guests) if (Date.now() - g.at > 25000) drop(id); }, 5000);
   }
   onMsg({ t: 'you', id: 1, code }); game.join(1, cleanName(name));
   return { game, code, send: m => game.handle(1, JSON.parse(JSON.stringify(m))) };
@@ -35,6 +35,7 @@ export async function join(code, name, { onMsg, onClose }) {
   c.on('data', d => { try { onMsg(JSON.parse(d)); } catch (e) { console.error(e); } });
   await new Promise((ok, no) => { const t = setTimeout(() => no(Error('timeout')), 15000); c.on('open', () => { clearTimeout(t); ok(); }); c.on('error', no); peer.on('error', no); });
   c.on('close', onClose); setInterval(() => c.open && c.send('{"t":"hb"}'), 3000);
+  addEventListener('pagehide', () => { if (c.open) c.send('{"t":"bye"}'); }); // so the host need not wait for the timeout
   return { code, send: m => c.open && c.send(JSON.stringify(m)) };
 }
 export function friendly(e) {
