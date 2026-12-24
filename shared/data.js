@@ -2,44 +2,17 @@
 export const HERO_IDS = ['corrow', 'wick', 'sedge', 'vesper'];
 export const HEROES = {
   corrow: { name: 'Corrow Tace', kin: 'Bronze', hp: 135, atk: 20, def: 12, spd: 92, color: '#c98b4a', res: 'Resonance', max: 5,
-    blurb: 'Tank. Parries and perfect beats build Resonance; heavy blows spend it.',
-    start: ['hammer', 'stand'], skills: ['hammer', 'stand', 'tuning', 'peal', 'dirge'] },
+    blurb: 'Tank. Parries and perfect beats build Resonance; heavy blows spend it.', },
   wick: { name: 'Wick Marrable', kin: 'Tallow', hp: 100, atk: 26, def: 7, spd: 104, color: '#f0c27a', res: 'Flame', max: 5,
-    blurb: 'Damage. Spends her own health to stack Burn, then sets it off all at once.',
-    start: ['taper', 'gutter'], skills: ['taper', 'gutter', 'spill', 'ends', 'relight'] },
+    blurb: 'Damage. Spends her own health to stack Burn, then sets it off all at once.', },
   sedge: { name: 'Sedge Ninepence', kin: 'Reed', hp: 106, atk: 21, def: 8, spd: 122, color: '#7fb3a4', res: 'Count', max: 5,
-    blurb: 'Speed. Sews Thread into enemies, then pulls it to delay them.',
-    start: ['needle', 'pull'], skills: ['needle', 'pull', 'unpick', 'cradle', 'ninepence'] },
+    blurb: 'Speed. Sews Thread into enemies, then pulls it to delay them.', },
   vesper: { name: 'Vesper Quill', kin: 'Glass', hp: 98, atk: 19, def: 8, spd: 100, color: '#9cc4dd', res: 'Light', max: 5,
-    blurb: 'Healer. Gathers Light every turn and spends it to mend and shield.',
-    start: ['kindly', 'shard'], skills: ['kindly', 'shard', 'prism', 'lens', 'daybreak'] },
+    blurb: 'Healer. Gathers Light every turn and spends it to mend and shield.', },
 };
-// target: enemy | enemies | ally | allies | self | fallen.  beats: ms offsets of timing rings.
-export const SKILLS = {
-  strike: { name: 'Strike', ap: 0, target: 'enemy', beats: [900], mult: 1, crack: 10, text: 'A plain blow. Gain 1 AP, or 2 on a perfect beat.' },
-  draught: { name: 'Draught', ap: 0, target: 'ally', beats: [], item: true, text: 'Heal an ally for 45%. Shared flasks, refilled at camp.' },
-  hammer: { name: 'Hammerfall', ap: 3, target: 'enemy', beats: [900, 1650], mult: 2.3, crack: 34, spend: 0.22, text: 'Heavy blow. Spends all Resonance for +22% damage each.' },
-  stand: { name: 'Stand Behind Me', ap: 2, target: 'self', beats: [850], text: 'Shield yourself and draw every single-target blow for 2 turns.' },
-  tuning: { name: 'Tuning', ap: 1, target: 'self', beats: [900], text: 'Heal 20% and gain 3 Resonance.' },
-  peal: { name: 'Peal', ap: 4, target: 'enemies', beats: [800, 1300, 1800], mult: 1.6, crack: 22, text: 'Strike the ground. Hits all enemies.' },
-  dirge: { name: 'Flat Note', ap: 6, target: 'enemy', beats: [800, 1450, 1900, 2700], mult: 4, crack: 60, spend: 0.2, text: 'The note he was never meant to have. Huge damage and Crack. Spends Resonance.' },
-  taper: { name: 'Taper', ap: 2, target: 'enemy', beats: [750, 1200], mult: 1.5, crack: 12, burn: 3, self: 0.05, text: 'Costs 5% health. Applies 3 Burn.' },
-  gutter: { name: 'Gutter', ap: 3, target: 'enemy', beats: [1000], mult: 1.3, crack: 20, detonate: 0.42, text: 'Snuffs all Burn on the target. +42% attack per stack.' },
-  spill: { name: 'Spill', ap: 4, target: 'enemies', beats: [800, 1500], mult: 1.1, crack: 12, burn: 3, self: 0.08, text: 'Costs 8% health. 3 Burn on every enemy.' },
-  ends: { name: 'Both Ends', ap: 2, target: 'self', beats: [900], self: 0.2, text: 'Costs 20% health. Attack up for 3 turns, and act again at once.' },
-  relight: { name: 'Relight', ap: 4, target: 'fallen', beats: [900, 1700], self: 0.1, text: 'Raise a fallen ally at 45% health.' },
-  needle: { name: 'Needlework', ap: 2, target: 'enemy', beats: [650, 950, 1250, 1750], mult: 1.7, crack: 14, thread: 3, text: 'Four quick stitches. Applies 3 Thread.' },
-  pull: { name: 'Pull the Thread', ap: 2, target: 'enemy', beats: [1100], mult: 1, crack: 16, yank: 0.3, text: 'Spends all Thread. +30% attack each and delays the target.' },
-  unpick: { name: 'Unpick', ap: 3, target: 'enemy', beats: [800, 1250], mult: 1.2, crack: 18, weak: 3, thread: 1, text: 'Target takes 25% more damage for 3 turns.' },
-  cradle: { name: "Cat's Cradle", ap: 4, target: 'enemies', beats: [700, 1100, 1500], mult: 1.2, crack: 12, thread: 2, slow: 1, text: 'Hits all. 2 Thread each and a small delay.' },
-  ninepence: { name: 'Exact Change', ap: 6, target: 'enemy', beats: [500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2900], mult: 4.3, crack: 40, thread: 2, text: 'Nine stitches, counted aloud.' },
-  kindly: { name: 'Kindly Light', ap: 2, target: 'ally', beats: [900], heal: 0.38, light: 0.05, text: 'Heal 38%, +5% per Light. Clears ailments.' },
-  shard: { name: 'Shatterpoint', ap: 3, target: 'enemy', beats: [800, 1500], mult: 2, crack: 40, text: 'Find the flaw. Very high Crack.' },
-  prism: { name: 'Prism', ap: 3, target: 'allies', beats: [800, 1500], shield: 0.2, text: 'Shield the whole party.' },
-  lens: { name: 'Lens', ap: 2, target: 'ally', beats: [900], text: "Ally's attack up for 3 turns, and they gain 2 AP." },
-  daybreak: { name: 'Daybreak', ap: 6, target: 'enemies', beats: [900, 1500, 2300], mult: 2.2, crack: 24, heal: 0.25, text: 'Hits all enemies and heals the party 25%. Spends Light for more.' },
-  chord: { name: 'The Chord', ap: 0, target: 'enemies', beats: [900, 1400, 1900, 2400, 2700, 3000, 3700], mult: 5, crack: 50, text: 'Everyone plays. Needs full Harmony.' },
-};
+// Actions that are not cards.
+export const DRAUGHT = { name: 'Draught', cost: 1, target: 'anyone', beats: [], item: 1, heal: .45 };
+export const CHORD = { name: 'The Chord', cost: 0, target: 'enemies', beats: [900, 1400, 1900, 2400, 2700, 3000, 3700], mult: 4.5, crack: 60 };
 // attack hits: [ms, kind] kind '' normal | 'x' hushed (dodge only). tgt: one | two | all
 const A = (name, tgt, mult, hits, extra = {}) => ({ name, tgt, mult, hits: hits.map(h => Array.isArray(h) ? h : [h, '']), ...extra });
 export const ENEMIES = {
@@ -78,13 +51,13 @@ export const AIL = { burn: 'Burn', thread: 'Thread', weak: 'Frail', slow: 'Slow'
 export const CHARMS = {
   thimble: ['Dented Thimble', 'Parries restore 6% health.'],
   clinker: ['Warm Clinker', '+20% damage to burning enemies.'],
-  halfpenny: ['Split Halfpenny', 'Start every fight with 2 extra AP.'],
+  halfpenny: ['Split Halfpenny', '2 extra energy on your first turn of each fight.'],
   tuningfork: ['Borrowed Fork', 'Perfect beats deal 15% more damage.'],
   pips: ['Apple Pips', 'Heal 5% at the start of your turn.'],
   ferrule: ['Iron Ferrule', '+18% damage taken off every blow.'],
-  spindle: ['Quick Spindle', '+12% speed.'],
+  spindle: ['Quick Spindle', '+12% speed, and draw 1 extra card each turn.'],
   wishbone: ['Wishbone', 'Survive one killing blow each fight.'],
-  mothwing: ['Moth Wing', 'Dodges have a 50% chance to grant 1 AP.'],
+  mothwing: ['Moth Wing', 'Dodges have a 50% chance to grant 1 energy next turn.'],
   grudge: ['Small Grudge', 'Counters deal double damage.'],
   hourglass: ['Cracked Hourglass', '+35% Crack damage.'],
   ember: ['Kept Ember', '+15% damage.'],
@@ -193,12 +166,12 @@ export const STORY = {
 };
 export const EVENTS = {
   well: { bg: 'bg_orchard', text: "A well at the end of a row of drowned trees clears its throat. It says it has been alone since the flood and would like to hear something true. It has things at the bottom that people dropped.",
-    opts: [['Tell it something true', 'Vesper tells it about the lamp. The well is quiet, then gives up a charm.', { charm: 1 }], ['Ask for a drink', 'The water is very cold and tastes of pennies. Everyone feels better.', { heal: .5, flask: 1 }], ['Climb down and look', 'It minds. But there is a great deal down there.', { hurt: .25, charm: 2 }]] },
+    opts: [['Tell it something true', 'Vesper tells it about the lamp. The well is quiet, then gives up a charm, and something with a tune in it.', { charm: 1, card: 1 }], ['Ask for a drink', 'The water is very cold and tastes of pennies. Everyone feels better.', { heal: .5, flask: 1 }], ['Climb down and look', 'It minds. But there is a great deal down there.', { hurt: .25, charm: 2 }]] },
   pawn: { bg: 'bg_market', text: 'The pawnbroker is a coat on a stand, and it is still open for business. It will take a little of your health, a little of your time, or your best joke.',
-    opts: [['A little health', 'It weighs it out fairly and pays in charms.', { hurt: .3, charm: 2 }], ['A little time', 'You mind the shop until evening and learn how things are taken apart.', { point: 1 }], ["Wick's best joke", 'The coat does not laugh, but it pays, which Wick says is better.', { charm: 1, flask: 1 }]] },
+    opts: [['A little health', 'It weighs it out fairly and pays in charms.', { hurt: .3, charm: 2 }], ['A little time', 'You mind the shop until evening and learn how things are taken apart.', { point: 1, card: 1 }], ["Wick's best joke", 'The coat does not laugh, but it pays, which Wick says is better.', { charm: 1, flask: 1 }]] },
   mould: { bg: 'bg_slag', text: 'Rows of clay moulds, each the shape of someone who was never poured. One of them is exactly the shape of Corrow, without the flaw.',
-    opts: [['Break it', 'He does it quickly and says nothing. His shoulders come down an inch.', { point: 1 }], ['Lie down in it', 'It does not fit. He laughs, the first time any of you have heard it.', { heal: 1 }], ['Search the yard', 'Among the clay: things people had in their pockets.', { charm: 2, hurt: .15 }]] },
+    opts: [['Break it', 'He does it quickly and says nothing. His shoulders come down an inch.', { point: 1, card: 1 }], ['Lie down in it', 'It does not fit. He laughs, the first time any of you have heard it.', { heal: 1 }], ['Search the yard', 'Among the clay: things people had in their pockets.', { charm: 2, hurt: .15 }]] },
 };
-export const DIFF = { gentle: { name: 'Gentle', win: 1.8, dmg: .5 }, standard: { name: 'Standard', win: 1.15, dmg: 1 }, sharp: { name: 'Sharp', win: .85, dmg: 1.3 } };
-export const FOE_HP = 1.2, FOE_DMG = 1.35;
+export const DIFF = { gentle: { name: 'Gentle', win: 1.8, dmg: .55 }, standard: { name: 'Standard', win: 1.15, dmg: 1 }, sharp: { name: 'Sharp', win: .85, dmg: 1.3 } };
+export const FOE_HP = 2.05, FOE_DMG = 2.05, FOE_CRACK = 1.6;
 export const PARRY_MS = 95, DODGE_MS = 190, BEAT_MS = 75, BEAT_OK = 170;

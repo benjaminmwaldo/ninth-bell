@@ -4,7 +4,7 @@ const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', pid = c => 'ninthbell-' + String(
 export const makeCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), v => CH[v % 32]).join('');
 export const cleanName = n => String(n || '').replace(/[^\p{L}\p{N} '\-]/gu, '').trim().slice(0, 14) || 'Traveller';
 const opened = p => new Promise((ok, no) => { if (p.open) return ok(); p.on('open', ok); p.on('error', no); });
-export const SAVE = 'ninthbell.save';
+export const SAVE = 'ninthbell.save2';
 
 export async function host(name, { online, saved, onMsg, onErr }) {
   const guests = new Map(); let next = 2, peer = null, code = null;

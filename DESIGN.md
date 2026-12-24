@@ -18,10 +18,13 @@ Four made people walk to the foundry in the last mild autumn to crack it first.
 
 ## Rules
 - Always four heroes; players divide them. Fewer players hold more heroes. A leaver's heroes go to the host.
-- Turn order by speed. Strike earns AP, skills spend it.
-- Skills have beats: press on the closing ring. Allies press the same beats to Answer, filling Harmony.
+- Turn order by speed. On a turn a hero draws 5 cards, has 3 energy, and plays as many as they can afford.
+- 60 cards: starter, common, uncommon, rare, legendary. Pick 1 of 3 per hero after a fight. Points tune or remove cards.
+- The binder is permanent and per browser. Each hero may bring one found card into a new journey.
+- Enemies show their next move. Shield halves each turn.
+- Cards have beats: press on the closing ring. Allies press the same beats to Answer, filling Harmony.
 - Full Harmony lets anyone call a Chord, played by the whole party.
-- Enemy blows: Parry (tight; +1 AP, all parried = counter) or Dodge (generous). Hushed blows (red) can only be dodged.
+- Enemy blows: Parry (tight; +1 energy next turn, all parried = counter) or Dodge (generous). Hushed blows (red) can only be dodged.
 - Timing is judged on each player's own machine and the result sent, so lag never costs a parry.
 - Crack gauge: fill it and the enemy loses a turn and takes 40% more damage.
 

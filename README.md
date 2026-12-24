@@ -6,14 +6,16 @@ Host a party, send friends the invite link, and split four heroes between you. T
 
 - **Space or left click:** hit a beat, or parry
 - **Shift or right click:** dodge
-- **1 to 9:** choose a skill. **Tab:** change target
+- **1 to 9:** play a card. **E:** end turn. **F:** draught. **C:** the Chord. **Tab:** change target
+
+Each hero fights from their own deck. After a fight, every hero is offered three cards from four rarities; the ones you choose go into the deck and stay in your binder for good.
 
 ## Working on it
 - `node tools/serve.js` then open http://localhost:8177
 - `node scripts/sim.js` plays whole campaigns headless and checks the rules
-- `shared/data.js` holds all content and balance; `shared/engine.js` the rules (no DOM)
+- `shared/cards.js` holds every card, rarity odds and starting decks; `shared/data.js` the rest of the content and balance; `shared/engine.js` the rules (no DOM)
 - `client/gl.js` renderer, `client/main.js` interface, `client/audio.js` synthesised score, `client/net.js` WebRTC
-- `tools/art.py` generates missing paintings into `art-src/`; `tools/process.py` cuts them out for the web
+- `tools/art.py` and `tools/card_art.py` generate missing paintings into `art-src/`; `tools/process.py` cuts them out for the web
 - `tools/bot.js` plays through the real page, for testing
 
 ![The Ninth Bell](docs/bell.png)
