@@ -1,0 +1,1 @@
+{"name":"ninth-bell","version":"1.0.0","type":"module","private":true,"scripts":{"dev":"node tools/serve.js","test":"node scripts/sim.js"}}
